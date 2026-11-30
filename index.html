@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Какой ИИ-сотрудник спасёт твой бизнес?</title>
+<meta name="description" content="Весёлый тест на 1 минуту от ХИТ_КОД: 6 вопросов с картинками — и ты узнаешь, какой ИИ-сотрудник нужен твоему бизнесу.">
+<meta property="og:title" content="Какой ИИ-сотрудник спасёт твой бизнес?">
+<meta property="og:description" content="6 вопросов с картинками, 1 минута, 0 занудства. Тест от ХИТ_КОД.">
+<meta property="og:image" content="cover.jpg">
+<meta name="theme-color" content="#5E0B13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* ===== НАСТРОЙКИ =====
+   WEBHOOK_URL — адрес /exec из Apps Script «Квиз ХИТ_КОД — заявки» (bot/Code.gs).
+   EVENT — плашка на старте (пусто — не показывать). */
+window.QUIZ_CONFIG = {
+  WEBHOOK_URL: "",
+  EVENT: "Специально для гостей Альфа-конфы"
+};
+</script>
+<style>
+:root{
+  --milk:#FAF7F2; --milk2:#F2EBDF; --paper:#FFFFFF; --ink:#141414; --ink2:#3b3630; --muted:#7a7268;
+  --wine:#5E0B13; --wine2:#7d1420; --wine-soft:rgba(94,11,19,.08); --line:rgba(20,20,20,.10);
+  --r:22px; --shadow:0 18px 40px -22px rgba(60,10,15,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--milk);color:var(--ink);font-family:Manrope,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+header{position:sticky;top:0;z-index:30;background:rgba(250,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{height:56px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:.02em;font-size:16px}
+.logo b{color:var(--wine)}
+.pill{font-size:12px;font-weight:700;color:var(--wine);background:var(--wine-soft);border-radius:99px;padding:5px 10px}
+
+.screen{display:none;padding:18px 0 40px;animation:in .4s ease}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.event{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;background:var(--ink);color:var(--milk);border-radius:99px;padding:7px 13px;margin-bottom:14px}
+.event i{width:8px;height:8px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 4px rgba(255,77,94,.25);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,77,94,0)}}
+.cover{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:18px;aspect-ratio:4/3;background:var(--milk2)}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 75%;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:scale(1.03)}}
+h1{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(32px,9vw,46px);line-height:1.02;letter-spacing:-.01em;margin-bottom:12px}
+h1 em{font-style:italic;color:var(--wine);white-space:nowrap}
+.lead{font-size:16px;color:var(--ink2);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--ink2)}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;background:var(--wine);color:var(--milk);font-weight:800;font-size:18px;padding:19px;border-radius:18px;box-shadow:0 14px 30px -14px rgba(94,11,19,.8);transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.7}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:none;font-size:16px}
+.fine{font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
+
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.prog .bar{flex:1;height:8px;background:var(--milk2);border-radius:99px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--wine);border-radius:99px;transition:width .4s ease}
+.prog span{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.qt{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(24px,6.6vw,31px);line-height:1.12;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--paper);border:2px solid transparent;border-radius:20px;overflow:hidden;text-align:left;box-shadow:0 8px 22px -16px rgba(0,0,0,.5);transition:transform .15s, border-color .15s, opacity .2s}
+.card:active{transform:scale(.97)}
+.card .ph{aspect-ratio:1;background:var(--milk2) center/cover no-repeat}
+.card p{padding:10px 11px 12px;font-size:14px;font-weight:700;line-height:1.28}
+.card.pick{border-color:var(--wine);animation:pop .35s ease}
+.grid.locked .card:not(.pick){opacity:.4}
+@keyframes pop{40%{transform:scale(1.05)}}
+.back{margin-top:14px;font-size:14px;font-weight:600;color:var(--muted);padding:6px 0}
+
+.toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,calc(100% + 60px));width:calc(100% - 32px);max-width:520px;background:var(--ink);color:var(--milk);border-radius:18px;padding:15px 18px;font-weight:700;font-size:15.5px;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.toast.on{transform:translate(-50%,0)}
+
+.load{min-height:70svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px}
+.spin{width:74px;height:74px;border-radius:50%;border:6px solid var(--milk2);border-top-color:var(--wine);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loadtxt{font-weight:700;font-size:17px;min-height:26px}
+
+.rimg{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:18px;aspect-ratio:1;background:var(--milk2)}
+.rimg img{width:100%;height:100%;object-fit:cover}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);margin-bottom:6px}
+.rname{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(34px,10vw,48px);line-height:1;margin-bottom:10px}
+.match{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:700;font-size:14px;color:var(--ink2)}
+.match .m{flex:1;max-width:180px;height:8px;background:var(--milk2);border-radius:99px;overflow:hidden}
+.match .m i{display:block;height:100%;width:0;background:var(--wine);transition:width 1.2s ease .3s}
+.joke{font-size:18px;color:var(--ink2);margin-bottom:18px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.box h3{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);margin-bottom:10px}
+.box ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.box li{position:relative;padding-left:26px;font-size:15.5px}
+.box li:before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:var(--wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.5' fill='none' stroke='%23FAF7F2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.pain{background:var(--ink);color:var(--milk);border:0}
+.pain h3{color:#ff8f9a}
+.pain p{font-size:17px;font-weight:700;line-height:1.35}
+
+.meta{background:linear-gradient(135deg,var(--wine),#3a060b);color:var(--milk);border-radius:var(--r);padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.meta:after{content:"?";position:absolute;right:-6px;top:-30px;font-family:"Playfair Display",serif;font-size:170px;font-weight:900;opacity:.09}
+.meta h3{font-family:"Playfair Display",serif;font-size:24px;line-height:1.12;margin-bottom:8px}
+.meta p{font-size:15.5px;opacity:.92;margin-bottom:14px}
+.meta button{background:var(--milk);color:var(--wine);font-weight:800;border-radius:14px;padding:13px 16px;font-size:15px;position:relative;z-index:1}
+
+.form{background:var(--paper);border:2px solid var(--wine);border-radius:24px;padding:20px 18px;margin-bottom:14px;scroll-margin-top:70px}
+.form h3{font-family:"Playfair Display",serif;font-size:26px;line-height:1.1;margin-bottom:6px}
+.form .sub{font-size:15px;color:var(--ink2);margin-bottom:16px}
+.lock{display:flex;gap:10px;align-items:center;background:var(--wine-soft);border-radius:14px;padding:11px 13px;font-size:14px;font-weight:600;margin-bottom:16px}
+.wants{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.want{display:flex;gap:11px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;font-size:15px;font-weight:600;cursor:pointer;transition:border-color .15s, background .15s;position:relative}
+.want input{position:absolute;opacity:0;pointer-events:none}
+.want .cb{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;transition:all .15s}
+.want.on{border-color:var(--wine);background:var(--wine-soft)}
+.want.on .cb{background:var(--wine);border-color:var(--wine)}
+.want.on .cb:after{content:"";width:10px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.field{margin-bottom:10px}
+.field input{width:100%;font:inherit;font-size:16px;padding:15px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--milk);color:var(--ink);outline:none;transition:border-color .15s}
+.field input:focus{border-color:var(--wine);background:#fff}
+.field input.bad{border-color:#d33}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin:6px 0 14px;cursor:pointer}
+.consent input{margin-top:2px;accent-color:var(--wine);width:17px;height:17px;flex:none}
+.consent.bad{color:#d33}
+.err{color:#d33;font-size:14px;font-weight:700;margin-bottom:10px;display:none}
+
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.soc{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 8px;font-weight:800;font-size:15px}
+.soc small{font-weight:600;color:var(--muted);font-size:12.5px}
+.row{display:flex;gap:10px}
+.row button{flex:1;border:1px solid var(--line);border-radius:14px;padding:13px;font-size:14px;font-weight:700;color:var(--ink2);background:var(--paper)}
+.stand{border:2px dashed rgba(94,11,19,.35);border-radius:var(--r);padding:16px 18px;margin-bottom:14px;font-size:15px;font-weight:600;background:rgba(94,11,19,.03)}
+.stand b{color:var(--wine)}
+
+.done-ic{width:84px;height:84px;border-radius:50%;background:var(--wine);display:grid;place-items:center;margin:10px auto 16px;animation:pop .5s ease}
+.done-ic:after{content:"";width:30px;height:16px;border-left:5px solid var(--milk);border-bottom:5px solid var(--milk);transform:rotate(-45deg) translate(2px,-3px)}
+.center{text-align:center}
+.plan{counter-reset:s}
+.plan li{counter-increment:s;padding-left:38px;min-height:28px}
+.plan li:before{content:counter(s);background:var(--wine);color:var(--milk);font-weight:800;font-size:14px;width:26px;height:26px;top:-1px;display:grid;place-items:center}
+
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">ХИТ<b>_</b>КОД</div>
+  <div class="pill" id="hdr">тест · 1 минута</div>
+</div></header>
+
+<main class="wrap">
+
+  <section class="screen on" id="s-start">
+    <div class="event" id="eventBadge"><i></i><span></span></div>
+    <div class="cover"><img src="cover.jpg" alt="Предприниматель и ИИ-сотрудник дают друг другу пять" width="900" height="900"></div>
+    <h1>Какой <em>ИИ-сотрудник</em> спасёт твой бизнес?</h1>
+    <p class="lead">6 вопросов с картинками. Узнаешь себя в каждом — и поймёшь, кого нанять, чтобы перестать работать в 2 часа ночи.</p>
+    <button class="btn" id="go">Узнать своего сотрудника →</button>
+    <div class="chips" style="margin:14px 0 0;justify-content:center">
+      <span class="chip">⏱ 1 минута</span>
+      <span class="chip">😂 будет смешно</span>
+      <span class="chip">🎁 мини-план в конце</span>
+    </div>
+    <p class="fine">ХИТ_КОД — внедряем ИИ в малый бизнес: боты, агенты, сайты, нейрокреативы</p>
+  </section>
+
+  <section class="screen" id="s-q">
+    <div class="prog"><div class="bar"><i id="bar"></i></div><span id="qn"></span></div>
+    <h2 class="qt" id="qt"></h2>
+    <div class="grid" id="grid"></div>
+    <button class="back" id="back">← назад</button>
+  </section>
+
+  <section class="screen" id="s-load">
+    <div class="load"><div class="spin"></div><div class="loadtxt" id="loadtxt"></div></div>
+  </section>
+
+  <section class="screen" id="s-res">
+    <div class="rimg"><img id="rImg" alt=""></div>
+    <div class="kicker">Твой ИИ-сотрудник</div>
+    <h2 class="rname" id="rName"></h2>
+    <div class="match"><div class="m"><i id="rBar"></i></div><span id="rPct"></span></div>
+    <p class="joke" id="rJoke"></p>
+
+    <div class="box pain"><h3>Без него</h3><p id="rPain"></p></div>
+    <div class="box"><h3>Что он делает по-настоящему</h3><ul id="rDoes"></ul></div>
+
+    <div class="meta">
+      <h3>Кстати, ты только что прошёл квиз 😉</h3>
+      <p>И сейчас, скорее всего, оставишь контакты. Твои клиенты тоже оставят. Сделаем такой же квиз для твоего бизнеса: весёлый, с картинками и сбором заявок.</p>
+      <button id="wantQuizBtn">Хочу такой же квиз →</button>
+    </div>
+
+    <form class="form" id="form" novalidate>
+      <h3 id="fTitle">Забери его к себе</h3>
+      <p class="sub">Отметь, что интересно, — свяжемся и расскажем, как это будет работать именно у тебя.</p>
+      <div class="lock">🎁 <span>Сразу после отправки откроем <b>мини-план из 3 шагов</b> под твой результат</span></div>
+      <div class="wants" id="wants"></div>
+      <div class="field"><input id="fName" placeholder="Как тебя зовут" autocomplete="given-name" maxlength="60"></div>
+      <div class="field"><input id="fPhone" type="tel" inputmode="tel" placeholder="Телефон" autocomplete="tel"></div>
+      <div class="field"><input id="fTg" placeholder="Ник в Telegram или Instagram (по желанию)" maxlength="60"></div>
+      <div class="field"><input id="fBiz" placeholder="Чем занимаешься? (по желанию)" maxlength="120"></div>
+      <label class="consent" id="consentLbl"><input type="checkbox" id="fConsent"> <span>Согласен на обработку моих данных, чтобы со мной связались по заявке</span></label>
+      <div class="err" id="err"></div>
+      <button class="btn" type="submit" id="send">Отправить и открыть мини-план</button>
+    </form>
+
+    <div class="stand">📍 <b>Ты на конференции?</b> Покажи этот экран нашим ребятам — за 3 минуты расскажем, как такой сотрудник работает в твоём бизнесе.</div>
+
+    <div class="socials">
+      <a class="soc" href="https://t.me/idguy_it" target="_blank" rel="noopener">Telegram<small>канал @idguy_it</small></a>
+      <a class="soc" href="https://www.instagram.com/xut_kod/" target="_blank" rel="noopener">Instagram<small>@xut_kod</small></a>
+    </div>
+    <div class="row">
+      <button id="share">Отправить другу</button>
+      <button class="again">Пройти ещё раз</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-done">
+    <div class="done-ic"></div>
+    <h2 class="rname center" style="font-size:34px">Заявка у нас!</h2>
+    <p class="joke center" id="dHello"></p>
+    <div class="box"><h3 id="dPlanTitle">Мини-план</h3><ul class="plan" id="dPlan"></ul></div>
+    <div class="box pain"><h3>Пока ждёшь звонка</h3><p>Подпишись на канал: там разбираем, как предприниматели отвоёвывают у рутины свободные часы. Без воды и без занудства.</p></div>
+    <a class="btn" href="https://t.me/idguy_it" target="_blank" rel="noopener" style="margin-bottom:10px">Подписаться на канал в Telegram</a>
+    <a class="btn ghost" href="https://www.instagram.com/xut_kod/" target="_blank" rel="noopener" style="margin-bottom:10px">Instagram @xut_kod</a>
+    <a class="btn ghost" href="https://t.me/drxutman" target="_blank" rel="noopener" style="margin-bottom:14px">Написать Андрею в Telegram</a>
+    <div class="stand">📍 <b>Ты на конференции?</b> Подойди к нашим ребятам и покажи этот экран — обсудим твою задачу вживую.</div>
+    <div class="row"><button id="share2">Отправить другу</button><button class="again">Пройти ещё раз</button></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+
+<script>
+/* Типы: A — Ночной продажник (чат-бот), B — Контент-завод (нейрокреативы),
+   C — Секретарь-ниндзя (ИИ-агент + CRM), D — Цифровая витрина (сайт + квиз).
+   Картинки вопроса: q{N}-1..4.jpg = A, B, C, D. */
+const Q = [
+  {t:"Понедельник, 9:00. Открываешь телефон, а там…", o:[
+    ["A","47 сообщений «а сколько стоит?»","Классика. И все хотят ответ «ещё вчера» 😅"],
+    ["B","Пустой контент-план и сверчки","Тишина в ленте громче любых слов 🦗"],
+    ["C","Пять будильников и три календаря","Многозадачность уровня «бог». Или «хаос» 🤹"],
+    ["D","Визитка из 2015-го","Винтаж снова в моде. Но не в продажах 📇"]]},
+  {t:"Клиент пишет: «А можно подробнее?» Твои действия:", o:[
+    ["A","Пишу ответ на три экрана","Клиент дочитал до второго абзаца. И уснул 😴"],
+    ["B","Отправляю 40 фото без подписи","Лавина контента! Жаль, клиент под ней 📸"],
+    ["C","Обещаю перезвонить… вспоминаю через неделю","Борода выросла, клиент ушёл 🧔"],
+    ["D","«Посмотрите на сайте!» — и молюсь","Главное — верить. И чтобы сайт был 🙏"]]},
+  {t:"Кто сейчас твой лучший сотрудник?", o:[
+    ["A","Я сам. В 2 часа ночи","Сова одобряет. Здоровье — нет 🦉"],
+    ["B","Мама, которая лайкает все посты","Мама — главный фанат. Пора расширять фан-клуб ❤️"],
+    ["C","Стикеры на холодильнике","Холодильник знает о бизнесе больше, чем CRM 🧊"],
+    ["D","Сарафанное радио у подъезда","Бабушки — мощный канал. Но не масштабируется 👵"]]},
+  {t:"Появился лишний час в день. Ты бы…", o:[
+    ["A","Выспался. Телефон — в клетку","Мечта всех, кто отвечает клиентам в полночь 💤"],
+    ["B","Наснимал рилсов","Камера тебя любит. Алгоритмы — пока не очень 💃"],
+    ["C","Разобрал бумажный хаос","Папочки по цветам — почти медитация 🗂"],
+    ["D","Лежал бы, а клиенты шли сами","Звучит как план. Причём рабочий 🏝"]]},
+  {t:"Твои отношения с нейросетями:", o:[
+    ["A","Спрашивал, как ответить клиенту","Уже тепло! Осталось, чтобы отвечала сама 🤖"],
+    ["B","Сделал себя викингом. Дважды","Красиво. Но викинг не продаёт 🪓"],
+    ["C","Просил расписание — запутался сильнее","Нейросеть хотела как лучше 🌀"],
+    ["D","Просил сайт — получил стихотворение","Романтично. Но заявок не прибавилось 📜"]]},
+  {t:"Если бы твой бизнес был животным, это был бы…", o:[
+    ["A","Сова: работает по ночам","Совы мудрые. Но тоже хотят спать 🦉"],
+    ["B","Павлин: красивый, но никто не видит","Такой хвост — и без зрителей! Непорядок 🦚"],
+    ["C","Белка в колесе","Бежишь быстро. Вопрос — куда 🐿"],
+    ["D","Хамелеон: клиенты не могут найти","Маскировка 100%. Продажи тоже где-то прячутся 🦎"]]}
+];
+
+const R = {
+  A:{n:"Ночной продажник", acc:"Ночного продажника", want:"Хочу Ночного продажника — бота, который отвечает клиентам 24/7",
+     j:"Не спит, не ест, не просит отпуск. Отвечает клиентам в 3 ночи вежливее, чем ты в 3 часа дня.",
+     p:"Пока ты спишь, клиент пишет «сколько стоит?» — и уходит к тем, кто ответил первым.",
+     d:["ИИ-чат-бот в Telegram, на сайте или в директе отвечает за секунды, днём и ночью","Знает твой прайс и условия, не путает цены и не грубит","Записывает и собирает заявки — тебе приходят уже тёплые клиенты"],
+     plan:["Выпиши 20 вопросов, которые клиенты задают чаще всего, — это мозг будущего бота","Реши, в какой момент бот зовёт живого человека: оплата, сложный случай, жалоба","Запусти бота в одном канале на неделю и посмотри, сколько ночных заявок он поймал"]},
+  B:{n:"Контент-завод", acc:"Контент-завод", want:"Хочу Контент-завод — научиться делать картинки и ролики нейросетью",
+     j:"Делает картинки и ролики быстрее, чем ты успеваешь сказать «надо бы что-то выложить».",
+     p:"Бизнес у тебя красивый. Но если его не видно в ленте — для клиента его нет.",
+     d:["Нейрокреативы: рекламные кадры и ролики из обычного фото с телефона","Контент на неделю за один вечер — без дизайнера и студии","Учим делать это самому: навык остаётся с тобой"],
+     plan:["Сфотографируй продукт или себя на телефон у окна — этого достаточно","Нейросеть превращает фото в рекламный кадр и короткий ролик","Выдели один вечер в неделю — и контента хватит на всю неделю"]},
+  C:{n:"Секретарь-ниндзя", acc:"Секретаря-ниндзя", want:"Хочу Секретаря-ниндзя — ИИ-агента для записи, напоминаний и таблиц",
+     j:"Помнит всё, что ты забыл. Действует бесшумно. Не осуждает.",
+     p:"Клиенты теряются между стикерами, мессенджерами и «я точно это записывал».",
+     d:["ИИ-агент сам записывает, напоминает и переносит встречи","Лёгкая CRM: все клиенты в одном месте, никто не потерялся","Рутина уходит, а у тебя появляются свободные часы"],
+     plan:["Выпиши всё, что делаешь руками больше трёх раз в неделю","Начни с одного: запись клиентов или напоминания — это окупается быстрее всего","Перенеси всех клиентов в одну таблицу или CRM — дальше агент работает с ней"]},
+  D:{n:"Цифровая витрина", acc:"Цифровую витрину", want:"Хочу Цифровую витрину — сайт, который сам собирает заявки",
+     j:"Рассказывает о тебе 24/7 — и укладывается в 15 секунд, а не в 15 минут.",
+     p:"Тебя ищут — и не находят. А визитку из 2015-го уже никто не хранит.",
+     d:["Сайт под ключ, который не стыдно отправить клиенту","Квиз вроде этого — превращает любопытных в заявки","ИИ-консультант на странице сам отвечает на вопросы"],
+     plan:["Одна страница: кто ты, что продаёшь, сколько стоит и как связаться","Вместо «звоните» — квиз или короткая форма заявки","Ссылку — в шапку профиля, на визитку и в подпись мессенджеров"]}
+};
+const WANT_EXTRA = [
+  ["quiz","Хочу такой же квиз для своего бизнеса"],
+  ["razbor","Хочу разбор: где ИИ сэкономит мне время и деньги"],
+  ["learn","Хочу научиться делать всё это сам"]
+];
+const ORDER = ["A","C","D","B"]; // при ничьей
+const LOAD = ["Считаем сообщения «сколько стоит?»…","Отбираем телефон у совы…","Отклеиваем стикеры от холодильника…","Подбираем сотрудника… готово!"];
+
+const cfg = window.QUIZ_CONFIG || {};
+const $ = id => document.getElementById(id);
+let i = 0, ans = [], best = null, busy = false;
+
+if (cfg.EVENT) $("eventBadge").lastChild.textContent = cfg.EVENT; else $("eventBadge").style.display = "none";
+
+function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on", s.id===id)); window.scrollTo(0,0); }
+function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast.h); toast.h=setTimeout(()=>el.classList.remove("on"),1500); }
+function preload(n){ if(n>Q.length) return; for(let k=1;k<=4;k++){ const im=new Image(); im.src=`q${n}-${k}.jpg`; } }
+
+function renderQ(){
+  busy = false;
+  const q = Q[i];
+  $("bar").style.width = (i/Q.length*100)+"%";
+  $("qn").textContent = `${i+1} из ${Q.length}`;
+  $("hdr").textContent = ["разминка","уже смешно?","половина пути","почти раскусили","ещё чуть-чуть","последний!"][i];
+  $("qt").textContent = q.t;
+  const g = $("grid"); g.innerHTML = ""; g.classList.remove("locked");
+  const idx = [0,1,2,3].sort(()=>Math.random()-.5);
+  idx.forEach(k=>{
+    const [type,label,react] = q.o[k];
+    const b = document.createElement("button");
+    b.className = "card"; b.type = "button";
+    b.innerHTML = `<div class="ph" style="background-image:url(q${i+1}-${k+1}.jpg)"></div><p></p>`;
+    b.querySelector("p").textContent = label;
+    b.onclick = ()=>{
+      if (busy) return; busy = true;
+      b.classList.add("pick"); g.classList.add("locked");
+      ans[i] = type; toast(react);
+      setTimeout(()=>{ i++; i<Q.length ? renderQ() : finish(); }, 1350);
+    };
+    g.appendChild(b);
+  });
+  $("back").style.visibility = i ? "visible" : "hidden";
+  preload(i+2);
+  if (i===Q.length-2) ["A","B","C","D"].forEach(k=>{ const im=new Image(); im.src=`type-${k}.jpg`; });
+}
+
+function finish(){
+  $("toast").classList.remove("on");
+  $("hdr").textContent = "считаем…";
+  show("s-load");
+  LOAD.forEach((t,n)=>setTimeout(()=>{ $("loadtxt").textContent=t; }, 650*n));
+  setTimeout(result, 650*LOAD.length);
+}
+
+function result(){
+  const c = {A:0,B:0,C:0,D:0};
+  ans.forEach(a=>c[a]++);
+  best = ORDER.reduce((b,k)=> c[k]>c[b] ? k : b, ORDER[0]);
+  const r = R[best];
+  const pct = Math.min(98, 62 + Math.round(c[best]/Q.length*36));
+  $("rImg").src = `type-${best}.jpg`; $("rImg").alt = r.n;
+  $("rName").textContent = r.n;
+  $("rPct").textContent = `совпадение ${pct}%`;
+  $("rBar").style.width = "0"; setTimeout(()=>{ $("rBar").style.width = pct+"%"; }, 50);
+  $("rJoke").textContent = r.j;
+  $("rPain").textContent = r.p;
+  fillList($("rDoes"), r.d);
+  $("fTitle").textContent = `Забери ${r.acc} к себе`;
+  const w = $("wants"); w.innerHTML = "";
+  [[best, r.want, true], ...WANT_EXTRA.map(([k,t])=>[k,t,false])].forEach(([k,t,on])=>{
+    const l = document.createElement("label");
+    l.className = "want"+(on?" on":"");
+    l.innerHTML = `<input type="checkbox" value="${k}"${on?" checked":""}><span class="cb"></span><span></span>`;
+    l.lastChild.textContent = t;
+    l.querySelector("input").onchange = e => l.classList.toggle("on", e.target.checked);
+    w.appendChild(l);
+  });
+  $("send").disabled = false; $("send").textContent = "Отправить и открыть мини-план";
+  $("hdr").textContent = "твой результат";
+  show("s-res");
+  confetti();
+}
+
+function fillList(ul, arr){ ul.innerHTML=""; arr.forEach(t=>{ const li=document.createElement("li"); li.textContent=t; ul.appendChild(li); }); }
+
+$("wantQuizBtn").onclick = ()=>{
+  const inp = document.querySelector('#wants input[value="quiz"]');
+  if (inp && !inp.checked){ inp.checked = true; inp.closest(".want").classList.add("on"); }
+  $("form").scrollIntoView({behavior:"smooth"});
+};
+
+const phone = $("fPhone");
+phone.addEventListener("input", ()=>{
+  let d = phone.value.replace(/\D/g,"");
+  if (!d) { phone.value=""; return; }
+  if (d[0]==="8") d = "7"+d.slice(1);
+  if (d[0]!=="7") d = "7"+d;
+  d = d.slice(0,11); const p = d.slice(1);
+  let o = "+7";
+  if (p.length) o += " ("+p.slice(0,3);
+  if (p.length>=3) o += ")";
+  if (p.length>3) o += " "+p.slice(3,6);
+  if (p.length>6) o += "-"+p.slice(6,8);
+  if (p.length>8) o += "-"+p.slice(8,10);
+  phone.value = o;
+});
+phone.addEventListener("focus", ()=>{ if(!phone.value) phone.value = "+7 ("; });
+
+function utm(){
+  const u = new URLSearchParams(location.search), o = {};
+  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k=>{ if(u.get(k)) o[k]=u.get(k); });
+  o.referrer = document.referrer || "";
+  return o;
+}
+
+$("form").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const name = $("fName").value.trim();
+  const digits = phone.value.replace(/\D/g,"");
+  const consent = $("fConsent").checked;
+  const wants = [...document.querySelectorAll("#wants input:checked")].map(x=>x.closest(".want").lastChild.textContent);
+  $("fName").classList.toggle("bad", !name);
+  phone.classList.toggle("bad", digits.length!==11);
+  $("consentLbl").classList.toggle("bad", !consent);
+  let msg = "";
+  if (!name || digits.length!==11) msg = "Проверь имя и телефон 🙂";
+  else if (!consent) msg = "Поставь галочку согласия — без неё не сможем связаться";
+  else if (!wants.length) msg = "Отметь хотя бы один пункт — что тебе интересно";
+  $("err").textContent = msg; $("err").style.display = msg ? "block" : "none";
+  if (msg) return;
+
+  const btn = $("send"); btn.disabled = true; btn.textContent = "Отправляем…";
+  const lead = {
+    lead_id: (Date.now().toString(36)+Math.random().toString(36).slice(2,7)).slice(-10),
+    name, phone: phone.value, contact: $("fTg").value.trim(), business: $("fBiz").value.trim(),
+    result: R[best].n, wants, answers: ans.map((a,n)=>Q[n].o.find(o=>o[0]===a)[1]),
+    consent_pd: true, source: utm()
+  };
+  try {
+    if (cfg.WEBHOOK_URL) await fetch(cfg.WEBHOOK_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(lead), mode:"no-cors"});
+  } catch(err) { console.warn(err); }
+  $("dHello").textContent = `${name}, спасибо! Скоро напишем или позвоним. А пока — обещанный мини-план.`;
+  $("dPlanTitle").textContent = `Как запустить ${R[best].acc} за 3 шага`;
+  fillList($("dPlan"), R[best].plan);
+  $("hdr").textContent = "готово";
+  show("s-done"); confetti();
+});
+
+async function share(btn){
+  const url = location.origin + location.pathname;
+  const text = best ? `Мой ИИ-сотрудник — «${R[best].n}». А кто нужен твоему бизнесу?` : "Какой ИИ-сотрудник нужен твоему бизнесу?";
+  try {
+    if (navigator.share) await navigator.share({title:document.title, text, url});
+    else { await navigator.clipboard.writeText(text+" "+url); btn.textContent = "Ссылка скопирована ✓"; }
+  } catch(e){}
+}
+$("share").onclick = e=>share(e.target);
+$("share2").onclick = e=>share(e.target);
+
+$("go").onclick = ()=>{ i=0; ans=[]; renderQ(); show("s-q"); };
+$("back").onclick = ()=>{ if(i>0 && !busy){ i--; renderQ(); } };
+document.querySelectorAll(".again").forEach(b=>b.onclick = ()=>{ i=0; ans=[]; $("hdr").textContent="тест · 1 минута"; show("s-start"); });
+preload(1);
+
+function confetti(){
+  const cv = $("fx"), ctx = cv.getContext("2d");
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#5E0B13","#141414","#c9a45c","#e8dccb","#a3212f"];
+  const P = Array.from({length:120}, ()=>({x:Math.random()*cv.width, y:-20-Math.random()*cv.height*.5, w:6+Math.random()*6, h:8+Math.random()*8, vy:2+Math.random()*3, vx:-1.5+Math.random()*3, r:Math.random()*6, vr:-.2+Math.random()*.4, c:cols[Math.random()*cols.length|0]}));
+  let t = 0;
+  (function f(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    P.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.c; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); });
+    if (++t < 200) requestAnimationFrame(f); else ctx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+</script>
+</body>
+</html>
