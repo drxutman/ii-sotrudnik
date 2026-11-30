@@ -436,7 +436,11 @@ $("form").addEventListener("submit", async e=>{
     consent_pd: true, source: utm()
   };
   try {
-    if (cfg.WEBHOOK_URL) await fetch(cfg.WEBHOOK_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(lead), mode:"no-cors"});
+    // отправляем в фоне (keepalive доставит, даже если человек закроет страницу) и не держим его дольше секунды
+    if (cfg.WEBHOOK_URL) await Promise.race([
+      fetch(cfg.WEBHOOK_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(lead), mode:"no-cors", keepalive:true}).catch(()=>{}),
+      new Promise(r=>setTimeout(r,900))
+    ]);
   } catch(err) { console.warn(err); }
   $("dHello").textContent = `${name}, спасибо! Скоро напишем или позвоним. А пока — обещанный мини-план.`;
   $("dPlanTitle").textContent = `Как запустить ${R[best].acc} за 3 шага`;
