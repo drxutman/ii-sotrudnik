@@ -331,7 +331,7 @@ function renderQ(){
     b.onclick = ()=>{
       if (busy) return; busy = true;
       b.classList.add("pick"); g.classList.add("locked");
-      ans[i] = type; toast(react);
+      ans[i] = type; toast(react); track("q"+(i+1));
       setTimeout(()=>{ i++; i<Q.length ? renderQ() : finish(); }, 1350);
     };
     g.appendChild(b);
@@ -374,13 +374,14 @@ function result(){
   });
   $("send").disabled = false; $("send").textContent = "Отправить и открыть мини-план";
   $("hdr").textContent = "твой результат";
-  show("s-res");
+  show("s-res"); track("result");
   confetti();
 }
 
 function fillList(ul, arr){ ul.innerHTML=""; arr.forEach(t=>{ const li=document.createElement("li"); li.textContent=t; ul.appendChild(li); }); }
 
 $("wantQuizBtn").onclick = ()=>{
+  track("want_quiz");
   const inp = document.querySelector('#wants input[value="quiz"]');
   if (inp && !inp.checked){ inp.checked = true; inp.closest(".want").classList.add("on"); }
   $("form").scrollIntoView({behavior:"smooth"});
@@ -402,6 +403,17 @@ phone.addEventListener("input", ()=>{
   phone.value = o;
 });
 phone.addEventListener("focus", ()=>{ if(!phone.value) phone.value = "+7 ("; });
+
+// счётчик: каждое событие — один раз за визит, в лист «События» того же скрипта
+const SID = (Date.now().toString(36)+Math.random().toString(36).slice(2,6)).slice(-10);
+const sent = {};
+function track(ev){
+  if (sent[ev] || !cfg.WEBHOOK_URL) return; sent[ev] = 1;
+  const u = new URLSearchParams(location.search);
+  const body = JSON.stringify({ev, sid:SID, utm_source:u.get("utm_source")||"", referrer:document.referrer||"",
+    device:(matchMedia("(pointer:coarse)").matches?"телефон":"компьютер")});
+  try { fetch(cfg.WEBHOOK_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body, mode:"no-cors", keepalive:true}).catch(()=>{}); } catch(e){}
+}
 
 function utm(){
   const u = new URLSearchParams(location.search), o = {};
@@ -444,10 +456,11 @@ $("form").addEventListener("submit", async e=>{
   $("dPlanTitle").textContent = `Как запустить ${R[best].acc} за 3 шага`;
   fillList($("dPlan"), R[best].plan);
   $("hdr").textContent = "готово";
-  show("s-done"); confetti();
+  show("s-done"); confetti(); track("lead");
 });
 
 async function share(btn){
+  track("share");
   const url = location.origin + location.pathname;
   const text = best ? `Мой ИИ-сотрудник — «${R[best].n}». А кто нужен твоему бизнесу?` : "Какой ИИ-сотрудник нужен твоему бизнесу?";
   try {
@@ -458,10 +471,12 @@ async function share(btn){
 $("share").onclick = e=>share(e.target);
 $("share2").onclick = e=>share(e.target);
 
-$("go").onclick = ()=>{ i=0; ans=[]; renderQ(); show("s-q"); };
+$("go").onclick = ()=>{ track("start"); i=0; ans=[]; renderQ(); show("s-q"); };
 $("back").onclick = ()=>{ if(i>0 && !busy){ i--; renderQ(); } };
 document.querySelectorAll(".again").forEach(b=>b.onclick = ()=>{ i=0; ans=[]; $("hdr").textContent="тест · 1 минута"; show("s-start"); });
 preload(1);
+track("open");
+document.querySelectorAll('a[href*="t.me"],a[href*="instagram"]').forEach(a=>a.addEventListener("click",()=>track("social")));
 
 function confetti(){
   const cv = $("fx"), ctx = cv.getContext("2d");
